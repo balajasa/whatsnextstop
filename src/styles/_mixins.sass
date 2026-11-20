@@ -2,13 +2,11 @@
 
 // ===================================
 // _mixins.sass
-// 響應式 Mixins 和工具函式
 // ===================================
 
 // -----------------------------------
 // 響應式斷點變數
 // -----------------------------------
-$mobile: 480px
 $tablet: 768px
 $desktop: 1024px
 $large: 1280px
@@ -16,10 +14,6 @@ $large: 1280px
 // -----------------------------------
 // 響應式 Mixins
 // -----------------------------------
-
-// Mobile First - 預設樣式 (< 480px)
-@mixin mobile
-  // 預設樣式，無需媒體查詢
 
 // 平板版本 (≥ 768px)
 @mixin tablet
@@ -40,11 +34,6 @@ $large: 1280px
 // 範圍查詢 Mixins
 // -----------------------------------
 
-// 僅平板 (768px - 1023px)
-@mixin tablet-only
-  @media (min-width: $tablet) and (max-width: #{$desktop - 1px})
-    @content
-
 // 手機+平板 (< 1024px)
 @mixin mobile-tablet
   @media (max-width: #{$desktop - 1px})
@@ -56,43 +45,6 @@ $large: 1280px
     @content
 
 // -----------------------------------
-// 常用動畫 Mixins
-// -----------------------------------
-
-// 滑入動畫
-@mixin slide-in($direction: left, $duration: 0.3s)
-  transition: transform $duration ease-in-out
-
-  @if $direction == left
-    transform: translateX(-100%)
-
-    &.active
-      transform: translateX(0)
-
-  @else if $direction == right
-    transform: translateX(100%)
-
-    &.active
-      transform: translateX(0)
-
-// 淡入動畫
-@mixin fade-in($duration: 0.3s)
-  transition: opacity $duration ease-in-out
-  opacity: 0
-
-  &.active
-    opacity: 1
-
-// Hover 效果 - 陰影 + 放大
-@mixin card-hover
-  transition: all 0.2s ease-in-out
-  cursor: pointer
-
-  &:hover
-    transform: scale(1.02)
-    box-shadow: 0 8px 25px rgba(74, 85, 104, 0.15)
-
-// -----------------------------------
 // 佈局 Mixins
 // -----------------------------------
 
@@ -102,68 +54,8 @@ $large: 1280px
   align-items: center
   justify-content: center
 
-// Flexbox 間距分布
-@mixin flex-between
-  display: flex
-  align-items: center
-  justify-content: space-between
-
-// 絕對置中
-@mixin absolute-center
-  position: absolute
-  top: 50%
-  left: 50%
-  transform: translate(-50%, -50%)
-
-// ===================================
-// 圖示相關 Mixins 和變數
-// ===================================
-
-// 圖示路徑變數
-$icon-base-path: '@/assets/img/icon'
-
-$sync-info-icons: ('cloud': 'cloud', 'user': 'account', 'sync': 'sync', 'check': 'check', 'error': 'error', 'clock': 'clock')
-
-$sync-btn-icons: ('login': 'login', 'cloud-done': 'cloud_done', 'logout': 'logout', 'sync': 'sync')
-
-$stat-icons: ('packed': 'task_check', 'unpacked': 'hourglass_top')
-
-$order-icons: ('up': 'arrow_up', 'down': 'arrow_down')
-
-// 圖示基礎樣式 mixin
-@mixin icon-base($size: 14px)
-  display: inline-block
-  width: $size
-  height: $size
-  background-repeat: no-repeat
-  background-position: center
-  background-size: $size $size
-  flex-shrink: 0
-
-// 批量生成圖示樣式 mixin
-@mixin generate-icons($icon-map, $size: 14px)
-  @each $name, $filename in $icon-map
-    &--#{$name}
-      @include icon-base($size)
-      background-image: url('#{$icon-base-path}/#{$filename}.png')
-
-// 單個圖示 mixin（用於特殊情況）
-@mixin single-icon($filename, $size: 14px)
-  @include icon-base($size)
-  background-image: url('#{$icon-base-path}/#{$filename}.png')
-
-// 旋轉動畫 mixin
-@mixin rotating-icon
-  animation: icon-rotate 1s linear infinite
-
-@keyframes icon-rotate
-  from
-    transform: rotate(0deg)
-  to
-    transform: rotate(360deg)
-
 // -----------------------------------
-// 景點類別標籤顏色（.cat-attraction 等）
+// 景點類別標籤顏色
 // -----------------------------------
 @mixin nb-category-chips
   .cat-attraction
