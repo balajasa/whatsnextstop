@@ -1,6 +1,6 @@
 import { createRouter, createWebHashHistory } from 'vue-router'
+import SiteLayout from '../components/layout/SiteLayout.vue'
 import HomePage from '../views/HomePage.vue'
-import MainContent from '../components/layout/MainContent.vue'
 import FoodWheel from '../views/games/FoodWheel.vue'
 import DropBlock from '../views/games/DropBlock.vue'
 import TravelMap from '../views/travel-map/TravelMap.vue'
@@ -11,7 +11,7 @@ import TripsPage from '../views/trips/TripsPage.vue'
 const routes = [
   {
     path: '/',
-    component: HomePage,
+    component: SiteLayout,
     children: [
       {
         path: '',
@@ -20,7 +20,7 @@ const routes = [
       {
         path: 'home',
         name: 'Home',
-        component: MainContent,
+        component: HomePage,
         meta: {
           title: '首頁',
           showBreadcrumb: false,
